@@ -1,3 +1,4 @@
+# Core Dependencies
 streamlit>=1.32.0
 pandas>=2.0.0
 numpy>=1.24.0
@@ -5,3 +6,21 @@ scikit-learn>=1.0.0
 openai>=1.0.0
 python-dotenv>=1.0.0
 python-dateutil>=2.8.2
+
+# Web Scraping & RSS
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+feedparser>=6.0.0
+lxml>=4.9.0
+
+# Date/Time Processing
+dateparser>=1.2.0
+
+# Text Processing
+python-slugify>=8.0.0
+rich>=13.0.0
+
+# Optional Dependencies
+# Uncomment if you need these features:
+# nltk>=3.8.1  # For advanced text processing
+# tqdm>=4.65.0  # For progress bars in long-running tasks

@@ -1,0 +1,1112 @@
+[
+  {
+    "company_id": "startup-001",
+    "name": "MedAI Diagnostics",
+    "tagline": "AI-powered early cancer detection through blood analysis",
+    "website": "https://medaidiagnostics.com",
+    "sectors": [
+      "Healthcare",
+      "AI/ML"
+    ],
+    "stage": "seed",
+    "ticket_min": 500000,
+    "ticket_max": 5000000,
+    "location": "Spain",
+    "scraped_docs": [
+      {
+        "doc_id": "startup-001-news",
+        "type": "press_release",
+        "url": "https://techcrunch.com/medai-diagnostics-funding",
+        "date": "2025-07-19",
+        "text": "Completed successful pilot with 3 NHS trusts, showing 94% accuracy in early detection"
+      },
+      {
+        "doc_id": "startup-001-traction",
+        "type": "company_update",
+        "url": "https://medaidiagnostics.com/blog/growth-update",
+        "date": "2025-08-03",
+        "text": "\u00a3200K ARR, 5 pilot customers, regulatory approval pending"
+      },
+      {
+        "doc_id": "startup-001-hiring",
+        "type": "jobs",
+        "url": "https://linkedin.com/company/medai-diagnostics/jobs",
+        "date": "2025-08-18",
+        "text": "We're hiring! Looking for senior engineers, sales, and operations roles. Join us as we scale ai-powered early cancer detection through blood analysis."
+      }
+    ]
+  },
+  {
+    "company_id": "startup-002",
+    "name": "GreenCharge Solutions",
+    "tagline": "Smart EV charging infrastructure for apartment buildings",
+    "website": "https://greenchargesolutions.com",
+    "sectors": [
+      "Cleantech",
+      "PropTech"
+    ],
+    "stage": "series-a",
+    "ticket_min": 100000,
+    "ticket_max": 300000,
+    "location": "Spain",
+    "scraped_docs": [
+      {
+        "doc_id": "startup-002-news",
+        "type": "press_release",
+        "url": "https://techcrunch.com/greencharge-solutions-funding",
+        "date": "2025-08-10",
+        "text": "Raised \u00a32M to expand across Europe, partnerships with major property developers"
+      },
+      {
+        "doc_id": "startup-002-traction",
+        "type": "company_update",
+        "url": "https://greenchargesolutions.com/blog/growth-update",
+        "date": "2025-08-25",
+        "text": "150 installations, \u00a3500K MRR, 40% month-over-month growth"
+      },
+      {
+        "doc_id": "startup-002-hiring",
+        "type": "jobs",
+        "url": "https://linkedin.com/company/greencharge-solutions/jobs",
+        "date": "2025-09-09",
+        "text": "We're hiring! Looking for senior engineers, sales, and operations roles. Join us as we scale smart ev charging infrastructure for apartment buildings."
+      }
+    ]
+  },
+  {
+    "company_id": "startup-003",
+    "name": "FarmTech Analytics",
+    "tagline": "Precision agriculture platform using satellite imagery and IoT",
+    "website": "https://farmtechanalytics.com",
+    "sectors": [
+      "Agritech",
+      "AI/ML"
+    ],
+    "stage": "seed",
+    "ticket_min": 500000,
+    "ticket_max": 3500000,
+    "location": "Italy",
+    "scraped_docs": [
+      {
+        "doc_id": "startup-003-news",
+        "type": "press_release",
+        "url": "https://techcrunch.com/farmtech-analytics-funding",
+        "date": "2025-09-03",
+        "text": "Launched in 3 countries, processing data for 10,000+ hectares"
+      },
+      {
+        "doc_id": "startup-003-traction",
+        "type": "company_update",
+        "url": "https://farmtechanalytics.com/blog/growth-update",
+        "date": "2025-09-18",
+        "text": "50 paying farmers, \u00a380K ARR, pilot with major agribusiness"
+      },
+      {
+        "doc_id": "startup-003-hiring",
+        "type": "jobs",
+        "url": "https://linkedin.com/company/farmtech-analytics/jobs",
+        "date": "2025-10-03",
+        "text": "We're hiring! Looking for senior engineers, sales, and operations roles. Join us as we scale precision agriculture platform using satellite imagery and iot."
+      }
+    ]
+  },
+  {
+    "company_id": "startup-004",
+    "name": "FinFlow Banking",
+    "tagline": "Digital banking for SMEs with integrated accounting",
+    "website": "https://finflowbanking.com",
+    "sectors": [
+      "Fintech",
+      "SaaS"
+    ],
+    "stage": "series-a",
+    "ticket_min": 500000,
+    "ticket_max": 4500000,
+    "location": "Netherlands",
+    "scraped_docs": [
+      {
+        "doc_id": "startup-004-news",
+        "type": "press_release",
+        "url": "https://techcrunch.com/finflow-banking-funding",
+        "date": "2025-09-30",
+        "text": "FCA approval received, launching current accounts Q1 2026"
+      },
+      {
+        "doc_id": "startup-004-traction",
+        "type": "company_update",
+        "url": "https://finflowbanking.com/blog/growth-update",
+        "date": "2025-10-15",
+        "text": "5,000 waitlist signups, partnerships with 3 accounting software providers"
+      },
+      {
+        "doc_id": "startup-004-hiring",
+        "type": "jobs",
+        "url": "https://linkedin.com/company/finflow-banking/jobs",
+        "date": "2025-10-30",
+        "text": "We're hiring! Looking for senior engineers, sales, and operations roles. Join us as we scale digital banking for smes with integrated accounting."
+      }
+    ]
+  },
+  {
+    "company_id": "startup-005",
+    "name": "EduVR Studios",
+    "tagline": "Immersive VR training for healthcare professionals",
+    "website": "https://eduvrstudios.com",
+    "sectors": [
+      "EdTech",
+      "Healthcare"
+    ],
+    "stage": "pre-seed",
+    "ticket_min": 50000,
+    "ticket_max": 150000,
+    "location": "Germany",
+    "scraped_docs": [
+      {
+        "doc_id": "startup-005-news",
+        "type": "press_release",
+        "url": "https://techcrunch.com/eduvr-studios-funding",
+        "date": "2025-09-30",
+        "text": "Beta testing with medical schools, positive feedback from students"
+      },
+      {
+        "doc_id": "startup-005-traction",
+        "type": "company_update",
+        "url": "https://eduvrstudios.com/blog/growth-update",
+        "date": "2025-10-15",
+        "text": "3 university partnerships, 500 beta users, seeking first commercial contracts"
+      },
+      {
+        "doc_id": "startup-005-hiring",
+        "type": "jobs",
+        "url": "https://linkedin.com/company/eduvr-studios/jobs",
+        "date": "2025-10-30",
+        "text": "We're hiring! Looking for senior engineers, sales, and operations roles. Join us as we scale immersive vr training for healthcare professionals."
+      }
+    ]
+  },
+  {
+    "company_id": "startup-006",
+    "name": "CyberShield Pro",
+    "tagline": "AI-driven cybersecurity for small businesses",
+    "website": "https://cybershieldpro.com",
+    "sectors": [
+      "Cybersecurity",
+      "AI/ML"
+    ],
+    "stage": "seed",
+    "ticket_min": 100000,
+    "ticket_max": 200000,
+    "location": "UK",
+    "scraped_docs": [
+      {
+        "doc_id": "startup-006-news",
+        "type": "press_release",
+        "url": "https://techcrunch.com/cybershield-pro-funding",
+        "date": "2025-08-01",
+        "text": "Detected and prevented 50,000+ attacks in beta phase, securing Series A funding"
+      },
+      {
+        "doc_id": "startup-006-traction",
+        "type": "company_update",
+        "url": "https://cybershieldpro.com/blog/growth-update",
+        "date": "2025-08-16",
+        "text": "200+ SME customers, \u00a3150K ARR, 25% month-over-month growth"
+      },
+      {
+        "doc_id": "startup-006-hiring",
+        "type": "jobs",
+        "url": "https://linkedin.com/company/cybershield-pro/jobs",
+        "date": "2025-08-31",
+        "text": "We're hiring! Looking for senior engineers, sales, and operations roles. Join us as we scale ai-driven cybersecurity for small businesses."
+      }
+    ]
+  },
+  {
+    "company_id": "startup-007",
+    "name": "FlexWork Hub",
+    "tagline": "Hybrid workspace management platform for distributed teams",
+    "website": "https://flexworkhub.com",
+    "sectors": [
+      "SaaS",
+      "PropTech"
+    ],
+    "stage": "pre-seed",
+    "ticket_min": 250000,
+    "ticket_max": 1750000,
+    "location": "Netherlands",
+    "scraped_docs": [
+      {
+        "doc_id": "startup-007-news",
+        "type": "press_release",
+        "url": "https://techcrunch.com/flexwork-hub-funding",
+        "date": "2025-09-30",
+        "text": "Launched beta with 50 companies, integrating with major HR platforms"
+      },
+      {
+        "doc_id": "startup-007-traction",
+        "type": "company_update",
+        "url": "https://flexworkhub.com/blog/growth-update",
+        "date": "2025-10-15",
+        "text": "1,000 active users, 15 paying pilot customers, positive NPS of 72"
+      },
+      {
+        "doc_id": "startup-007-hiring",
+        "type": "jobs",
+        "url": "https://linkedin.com/company/flexwork-hub/jobs",
+        "date": "2025-10-30",
+        "text": "We're hiring! Looking for senior engineers, sales, and operations roles. Join us as we scale hybrid workspace management platform for distributed teams."
+      }
+    ]
+  },
+  {
+    "company_id": "startup-008",
+    "name": "BioMaterials Inc",
+    "tagline": "Sustainable packaging from agricultural waste",
+    "website": "https://biomaterialsinc.com",
+    "sectors": [
+      "Cleantech",
+      "Materials"
+    ],
+    "stage": "series-a",
+    "ticket_min": 100000,
+    "ticket_max": 200000,
+    "location": "UK",
+    "scraped_docs": [
+      {
+        "doc_id": "startup-008-news",
+        "type": "press_release",
+        "url": "https://techcrunch.com/biomaterials-inc-funding",
+        "date": "2025-09-17",
+        "text": "Partnered with major supermarket chain for eco-friendly packaging rollout"
+      },
+      {
+        "doc_id": "startup-008-traction",
+        "type": "company_update",
+        "url": "https://biomaterialsinc.com/blog/growth-update",
+        "date": "2025-10-02",
+        "text": "\u00a3800K revenue, 12 commercial clients, production scaling to 1M units/month"
+      },
+      {
+        "doc_id": "startup-008-hiring",
+        "type": "jobs",
+        "url": "https://linkedin.com/company/biomaterials-inc/jobs",
+        "date": "2025-10-17",
+        "text": "We're hiring! Looking for senior engineers, sales, and operations roles. Join us as we scale sustainable packaging from agricultural waste."
+      }
+    ]
+  },
+  {
+    "company_id": "startup-009",
+    "name": "QuantumCloud",
+    "tagline": "Quantum computing access for drug discovery research",
+    "website": "https://quantumcloud.com",
+    "sectors": [
+      "Quantum",
+      "Healthcare"
+    ],
+    "stage": "seed",
+    "ticket_min": 500000,
+    "ticket_max": 4500000,
+    "location": "Spain",
+    "scraped_docs": [
+      {
+        "doc_id": "startup-009-news",
+        "type": "press_release",
+        "url": "https://techcrunch.com/quantumcloud-funding",
+        "date": "2025-07-27",
+        "text": "Collaboration with pharmaceutical giants accelerates molecule simulation by 100x"
+      },
+      {
+        "doc_id": "startup-009-traction",
+        "type": "company_update",
+        "url": "https://quantumcloud.com/blog/growth-update",
+        "date": "2025-08-11",
+        "text": "8 pharma partnerships, \u00a3300K ARR, breakthrough quantum algorithms patented"
+      },
+      {
+        "doc_id": "startup-009-hiring",
+        "type": "jobs",
+        "url": "https://linkedin.com/company/quantumcloud/jobs",
+        "date": "2025-08-26",
+        "text": "We're hiring! Looking for senior engineers, sales, and operations roles. Join us as we scale quantum computing access for drug discovery research."
+      }
+    ]
+  },
+  {
+    "company_id": "startup-010",
+    "name": "RetailBot AI",
+    "tagline": "Computer vision for automated retail inventory management",
+    "website": "https://retailbotai.com",
+    "sectors": [
+      "AI/ML",
+      "Retail"
+    ],
+    "stage": "series-a",
+    "ticket_min": 250000,
+    "ticket_max": 750000,
+    "location": "Italy",
+    "scraped_docs": [
+      {
+        "doc_id": "startup-010-news",
+        "type": "press_release",
+        "url": "https://techcrunch.com/retailbot-ai-funding",
+        "date": "2025-08-06",
+        "text": "Deployed in 500+ stores, reducing inventory errors by 80%"
+      },
+      {
+        "doc_id": "startup-010-traction",
+        "type": "company_update",
+        "url": "https://retailbotai.com/blog/growth-update",
+        "date": "2025-08-21",
+        "text": "\u00a31.2M ARR, 25 retail chains as customers, expanding to US market"
+      },
+      {
+        "doc_id": "startup-010-hiring",
+        "type": "jobs",
+        "url": "https://linkedin.com/company/retailbot-ai/jobs",
+        "date": "2025-09-05",
+        "text": "We're hiring! Looking for senior engineers, sales, and operations roles. Join us as we scale computer vision for automated retail inventory management."
+      }
+    ]
+  },
+  {
+    "company_id": "startup-011",
+    "name": "HealthTracker Pro",
+    "tagline": "Wearable health monitoring for chronic disease management",
+    "website": "https://healthtrackerpro.com",
+    "sectors": [
+      "Healthcare",
+      "IoT"
+    ],
+    "stage": "seed",
+    "ticket_min": 250000,
+    "ticket_max": 1250000,
+    "location": "Spain",
+    "scraped_docs": [
+      {
+        "doc_id": "startup-011-news",
+        "type": "press_release",
+        "url": "https://techcrunch.com/healthtracker-pro-funding",
+        "date": "2025-07-28",
+        "text": "Clinical trials show 40% reduction in hospital readmissions"
+      },
+      {
+        "doc_id": "startup-011-traction",
+        "type": "company_update",
+        "url": "https://healthtrackerpro.com/blog/growth-update",
+        "date": "2025-08-12",
+        "text": "10,000 devices deployed, NHS pilot program, FDA approval pending"
+      },
+      {
+        "doc_id": "startup-011-hiring",
+        "type": "jobs",
+        "url": "https://linkedin.com/company/healthtracker-pro/jobs",
+        "date": "2025-08-27",
+        "text": "We're hiring! Looking for senior engineers, sales, and operations roles. Join us as we scale wearable health monitoring for chronic disease management."
+      }
+    ]
+  },
+  {
+    "company_id": "startup-012",
+    "name": "SpaceLogistics",
+    "tagline": "Autonomous cargo delivery for last-mile logistics",
+    "website": "https://spacelogistics.com",
+    "sectors": [
+      "Logistics",
+      "Autonomous"
+    ],
+    "stage": "series-a",
+    "ticket_min": 100000,
+    "ticket_max": 600000,
+    "location": "Netherlands",
+    "scraped_docs": [
+      {
+        "doc_id": "startup-012-news",
+        "type": "press_release",
+        "url": "https://techcrunch.com/spacelogistics-funding",
+        "date": "2025-08-30",
+        "text": "Completed 10,000 autonomous deliveries with 99.8% success rate"
+      },
+      {
+        "doc_id": "startup-012-traction",
+        "type": "company_update",
+        "url": "https://spacelogistics.com/blog/growth-update",
+        "date": "2025-09-14",
+        "text": "\u00a3600K MRR, partnerships with 3 major couriers, expanding fleet to 200 vehicles"
+      },
+      {
+        "doc_id": "startup-012-hiring",
+        "type": "jobs",
+        "url": "https://linkedin.com/company/spacelogistics/jobs",
+        "date": "2025-09-29",
+        "text": "We're hiring! Looking for senior engineers, sales, and operations roles. Join us as we scale autonomous cargo delivery for last-mile logistics."
+      }
+    ]
+  },
+  {
+    "company_id": "startup-013",
+    "name": "AgroBot Systems",
+    "tagline": "Robotic farming solutions for precision agriculture",
+    "website": "https://agrobotsystems.com",
+    "sectors": [
+      "Agritech",
+      "Robotics"
+    ],
+    "stage": "seed",
+    "ticket_min": 100000,
+    "ticket_max": 700000,
+    "location": "Netherlands",
+    "scraped_docs": [
+      {
+        "doc_id": "startup-013-news",
+        "type": "press_release",
+        "url": "https://techcrunch.com/agrobot-systems-funding",
+        "date": "2025-08-30",
+        "text": "Robots increase crop yields by 30% while reducing pesticide use by 60%"
+      },
+      {
+        "doc_id": "startup-013-traction",
+        "type": "company_update",
+        "url": "https://agrobotsystems.com/blog/growth-update",
+        "date": "2025-09-14",
+        "text": "50 farms using robots, \u00a3250K ARR, government sustainability grants received"
+      },
+      {
+        "doc_id": "startup-013-hiring",
+        "type": "jobs",
+        "url": "https://linkedin.com/company/agrobot-systems/jobs",
+        "date": "2025-09-29",
+        "text": "We're hiring! Looking for senior engineers, sales, and operations roles. Join us as we scale robotic farming solutions for precision agriculture."
+      }
+    ]
+  },
+  {
+    "company_id": "startup-014",
+    "name": "NeuralTherapy",
+    "tagline": "Brain-computer interfaces for treating depression and anxiety",
+    "website": "https://neuraltherapy.com",
+    "sectors": [
+      "Healthcare",
+      "Neurotechnology"
+    ],
+    "stage": "pre-seed",
+    "ticket_min": 100000,
+    "ticket_max": 400000,
+    "location": "Italy",
+    "scraped_docs": [
+      {
+        "doc_id": "startup-014-news",
+        "type": "press_release",
+        "url": "https://techcrunch.com/neuraltherapy-funding",
+        "date": "2025-09-18",
+        "text": "Early trials show 70% improvement in treatment-resistant depression"
+      },
+      {
+        "doc_id": "startup-014-traction",
+        "type": "company_update",
+        "url": "https://neuraltherapy.com/blog/growth-update",
+        "date": "2025-10-03",
+        "text": "FDA breakthrough device designation, \u00a32M in research grants, 3 clinical partnerships"
+      },
+      {
+        "doc_id": "startup-014-hiring",
+        "type": "jobs",
+        "url": "https://linkedin.com/company/neuraltherapy/jobs",
+        "date": "2025-10-18",
+        "text": "We're hiring! Looking for senior engineers, sales, and operations roles. Join us as we scale brain-computer interfaces for treating depression and anxiety."
+      }
+    ]
+  },
+  {
+    "company_id": "startup-015",
+    "name": "GreenBuild Materials",
+    "tagline": "Carbon-negative building materials from recycled plastic",
+    "website": "https://greenbuildmaterials.com",
+    "sectors": [
+      "Cleantech",
+      "Construction"
+    ],
+    "stage": "series-a",
+    "ticket_min": 50000,
+    "ticket_max": 250000,
+    "location": "Spain",
+    "scraped_docs": [
+      {
+        "doc_id": "startup-015-news",
+        "type": "press_release",
+        "url": "https://techcrunch.com/greenbuild-materials-funding",
+        "date": "2025-09-25",
+        "text": "Materials used in 100+ construction projects, carbon footprint reduced by 50%"
+      },
+      {
+        "doc_id": "startup-015-traction",
+        "type": "company_update",
+        "url": "https://greenbuildmaterials.com/blog/growth-update",
+        "date": "2025-10-10",
+        "text": "\u00a31.5M revenue, contracts with 5 major builders, production capacity expanding"
+      },
+      {
+        "doc_id": "startup-015-hiring",
+        "type": "jobs",
+        "url": "https://linkedin.com/company/greenbuild-materials/jobs",
+        "date": "2025-10-25",
+        "text": "We're hiring! Looking for senior engineers, sales, and operations roles. Join us as we scale carbon-negative building materials from recycled plastic."
+      }
+    ]
+  },
+  {
+    "company_id": "startup-016",
+    "name": "DataVault Security",
+    "tagline": "Quantum-encrypted data storage for enterprise clients",
+    "website": "https://datavaultsecurity.com",
+    "sectors": [
+      "Cybersecurity",
+      "Enterprise"
+    ],
+    "stage": "seed",
+    "ticket_min": 500000,
+    "ticket_max": 4500000,
+    "location": "Netherlands",
+    "scraped_docs": [
+      {
+        "doc_id": "startup-016-news",
+        "type": "press_release",
+        "url": "https://techcrunch.com/datavault-security-funding",
+        "date": "2025-08-09",
+        "text": "Zero data breaches across 100+ enterprise clients, quantum encryption breakthrough"
+      },
+      {
+        "doc_id": "startup-016-traction",
+        "type": "company_update",
+        "url": "https://datavaultsecurity.com/blog/growth-update",
+        "date": "2025-08-24",
+        "text": "\u00a3400K ARR, Fortune 500 clients, government contracts secured"
+      },
+      {
+        "doc_id": "startup-016-hiring",
+        "type": "jobs",
+        "url": "https://linkedin.com/company/datavault-security/jobs",
+        "date": "2025-09-08",
+        "text": "We're hiring! Looking for senior engineers, sales, and operations roles. Join us as we scale quantum-encrypted data storage for enterprise clients."
+      }
+    ]
+  },
+  {
+    "company_id": "startup-017",
+    "name": "FoodPrint Analytics",
+    "tagline": "AI-powered food waste reduction for restaurants and cafes",
+    "website": "https://foodprintanalytics.com",
+    "sectors": [
+      "Foodtech",
+      "AI/ML"
+    ],
+    "stage": "pre-seed",
+    "ticket_min": 100000,
+    "ticket_max": 800000,
+    "location": "France",
+    "scraped_docs": [
+      {
+        "doc_id": "startup-017-news",
+        "type": "press_release",
+        "url": "https://techcrunch.com/foodprint-analytics-funding",
+        "date": "2025-07-18",
+        "text": "Pilot program reduces food waste by 45% across 50 restaurants"
+      },
+      {
+        "doc_id": "startup-017-traction",
+        "type": "company_update",
+        "url": "https://foodprintanalytics.com/blog/growth-update",
+        "date": "2025-08-02",
+        "text": "200 restaurant signups, \u00a380K ARR, expanding to hotel chains"
+      },
+      {
+        "doc_id": "startup-017-hiring",
+        "type": "jobs",
+        "url": "https://linkedin.com/company/foodprint-analytics/jobs",
+        "date": "2025-08-17",
+        "text": "We're hiring! Looking for senior engineers, sales, and operations roles. Join us as we scale ai-powered food waste reduction for restaurants and cafes."
+      }
+    ]
+  },
+  {
+    "company_id": "startup-018",
+    "name": "CleanOcean Tech",
+    "tagline": "Autonomous drones for ocean plastic cleanup and monitoring",
+    "website": "https://cleanoceantech.com",
+    "sectors": [
+      "Cleantech",
+      "Maritime"
+    ],
+    "stage": "seed",
+    "ticket_min": 500000,
+    "ticket_max": 5000000,
+    "location": "France",
+    "scraped_docs": [
+      {
+        "doc_id": "startup-018-news",
+        "type": "press_release",
+        "url": "https://techcrunch.com/cleanocean-tech-funding",
+        "date": "2025-09-08",
+        "text": "Collected 10 tons of ocean plastic in Mediterranean pilot program"
+      },
+      {
+        "doc_id": "startup-018-traction",
+        "type": "company_update",
+        "url": "https://cleanoceantech.com/blog/growth-update",
+        "date": "2025-09-23",
+        "text": "Government contracts worth \u00a3500K, environmental impact partnerships, fleet of 20 drones"
+      },
+      {
+        "doc_id": "startup-018-hiring",
+        "type": "jobs",
+        "url": "https://linkedin.com/company/cleanocean-tech/jobs",
+        "date": "2025-10-08",
+        "text": "We're hiring! Looking for senior engineers, sales, and operations roles. Join us as we scale autonomous drones for ocean plastic cleanup and monitoring."
+      }
+    ]
+  },
+  {
+    "company_id": "startup-019",
+    "name": "SmartFactory AI",
+    "tagline": "Predictive maintenance for manufacturing equipment",
+    "website": "https://smartfactoryai.com",
+    "sectors": [
+      "Industrial",
+      "AI/ML"
+    ],
+    "stage": "series-a",
+    "ticket_min": 100000,
+    "ticket_max": 300000,
+    "location": "Spain",
+    "scraped_docs": [
+      {
+        "doc_id": "startup-019-news",
+        "type": "press_release",
+        "url": "https://techcrunch.com/smartfactory-ai-funding",
+        "date": "2025-07-25",
+        "text": "Prevents 95% of equipment failures, saves clients average \u00a32M annually"
+      },
+      {
+        "doc_id": "startup-019-traction",
+        "type": "company_update",
+        "url": "https://smartfactoryai.com/blog/growth-update",
+        "date": "2025-08-09",
+        "text": "\u00a3900K ARR, 30 manufacturing clients, expanding to automotive sector"
+      },
+      {
+        "doc_id": "startup-019-hiring",
+        "type": "jobs",
+        "url": "https://linkedin.com/company/smartfactory-ai/jobs",
+        "date": "2025-08-24",
+        "text": "We're hiring! Looking for senior engineers, sales, and operations roles. Join us as we scale predictive maintenance for manufacturing equipment."
+      }
+    ]
+  },
+  {
+    "company_id": "startup-020",
+    "name": "EnergyGrid Optimizer",
+    "tagline": "Smart grid management for renewable energy distribution",
+    "website": "https://energygridoptimizer.com",
+    "sectors": [
+      "Cleantech",
+      "Energy"
+    ],
+    "stage": "seed",
+    "ticket_min": 100000,
+    "ticket_max": 400000,
+    "location": "UK",
+    "scraped_docs": [
+      {
+        "doc_id": "startup-020-news",
+        "type": "press_release",
+        "url": "https://techcrunch.com/energygrid-optimizer-funding",
+        "date": "2025-09-28",
+        "text": "Optimizes renewable energy distribution for 50+ smart cities"
+      },
+      {
+        "doc_id": "startup-020-traction",
+        "type": "company_update",
+        "url": "https://energygridoptimizer.com/blog/growth-update",
+        "date": "2025-10-13",
+        "text": "\u00a3350K ARR, utility company partnerships, government pilot programs"
+      },
+      {
+        "doc_id": "startup-020-hiring",
+        "type": "jobs",
+        "url": "https://linkedin.com/company/energygrid-optimizer/jobs",
+        "date": "2025-10-28",
+        "text": "We're hiring! Looking for senior engineers, sales, and operations roles. Join us as we scale smart grid management for renewable energy distribution."
+      }
+    ]
+  },
+  {
+    "company_id": "startup-021",
+    "name": "MindfulAI Therapy",
+    "tagline": "AI-powered mental health support and therapy matching",
+    "website": "https://mindfulaitherapy.com",
+    "sectors": [
+      "Healthcare",
+      "AI/ML"
+    ],
+    "stage": "pre-seed",
+    "ticket_min": 50000,
+    "ticket_max": 200000,
+    "location": "Germany",
+    "scraped_docs": [
+      {
+        "doc_id": "startup-021-news",
+        "type": "press_release",
+        "url": "https://techcrunch.com/mindfulai-therapy-funding",
+        "date": "2025-08-21",
+        "text": "Matched 5,000+ patients with therapists, 85% satisfaction rate"
+      },
+      {
+        "doc_id": "startup-021-traction",
+        "type": "company_update",
+        "url": "https://mindfulaitherapy.com/blog/growth-update",
+        "date": "2025-09-05",
+        "text": "10,000 app downloads, partnerships with 3 health insurers, clinical validation studies"
+      },
+      {
+        "doc_id": "startup-021-hiring",
+        "type": "jobs",
+        "url": "https://linkedin.com/company/mindfulai-therapy/jobs",
+        "date": "2025-09-20",
+        "text": "We're hiring! Looking for senior engineers, sales, and operations roles. Join us as we scale ai-powered mental health support and therapy matching."
+      }
+    ]
+  },
+  {
+    "company_id": "startup-022",
+    "name": "BlockChain Supply",
+    "tagline": "Blockchain transparency for ethical supply chain tracking",
+    "website": "https://blockchainsupply.com",
+    "sectors": [
+      "Blockchain",
+      "Supply Chain"
+    ],
+    "stage": "seed",
+    "ticket_min": 50000,
+    "ticket_max": 300000,
+    "location": "Spain",
+    "scraped_docs": [
+      {
+        "doc_id": "startup-022-news",
+        "type": "press_release",
+        "url": "https://techcrunch.com/blockchain-supply-funding",
+        "date": "2025-08-06",
+        "text": "Tracks 1M+ products across 500+ suppliers, eliminates counterfeit goods"
+      },
+      {
+        "doc_id": "startup-022-traction",
+        "type": "company_update",
+        "url": "https://blockchainsupply.com/blog/growth-update",
+        "date": "2025-08-21",
+        "text": "\u00a3200K ARR, major brand partnerships, expanding to pharmaceutical supply chains"
+      },
+      {
+        "doc_id": "startup-022-hiring",
+        "type": "jobs",
+        "url": "https://linkedin.com/company/blockchain-supply/jobs",
+        "date": "2025-09-05",
+        "text": "We're hiring! Looking for senior engineers, sales, and operations roles. Join us as we scale blockchain transparency for ethical supply chain tracking."
+      }
+    ]
+  },
+  {
+    "company_id": "startup-023",
+    "name": "VirtualReality Fitness",
+    "tagline": "Immersive VR workouts for home fitness enthusiasts",
+    "website": "https://virtualrealityfitness.com",
+    "sectors": [
+      "Fitness",
+      "VR/AR"
+    ],
+    "stage": "series-a",
+    "ticket_min": 50000,
+    "ticket_max": 500000,
+    "location": "Netherlands",
+    "scraped_docs": [
+      {
+        "doc_id": "startup-023-news",
+        "type": "press_release",
+        "url": "https://techcrunch.com/virtualreality-fitness-funding",
+        "date": "2025-09-29",
+        "text": "100,000+ active users, average 40% increase in workout frequency"
+      },
+      {
+        "doc_id": "startup-023-traction",
+        "type": "company_update",
+        "url": "https://virtualrealityfitness.com/blog/growth-update",
+        "date": "2025-10-14",
+        "text": "\u00a3800K ARR, partnerships with gym chains, expanding content library"
+      },
+      {
+        "doc_id": "startup-023-hiring",
+        "type": "jobs",
+        "url": "https://linkedin.com/company/virtualreality-fitness/jobs",
+        "date": "2025-10-29",
+        "text": "We're hiring! Looking for senior engineers, sales, and operations roles. Join us as we scale immersive vr workouts for home fitness enthusiasts."
+      }
+    ]
+  },
+  {
+    "company_id": "startup-024",
+    "name": "DroneDelivery Express",
+    "tagline": "Medical supply delivery drones for remote areas",
+    "website": "https://dronedeliveryexpress.com",
+    "sectors": [
+      "Healthcare",
+      "Logistics"
+    ],
+    "stage": "seed",
+    "ticket_min": 100000,
+    "ticket_max": 900000,
+    "location": "Germany",
+    "scraped_docs": [
+      {
+        "doc_id": "startup-024-news",
+        "type": "press_release",
+        "url": "https://techcrunch.com/dronedelivery-express-funding",
+        "date": "2025-08-26",
+        "text": "Delivered life-saving medications to 1,000+ remote patients"
+      },
+      {
+        "doc_id": "startup-024-traction",
+        "type": "company_update",
+        "url": "https://dronedeliveryexpress.com/blog/growth-update",
+        "date": "2025-09-10",
+        "text": "Government contracts in 3 countries, WHO partnership, fleet of 100 drones"
+      },
+      {
+        "doc_id": "startup-024-hiring",
+        "type": "jobs",
+        "url": "https://linkedin.com/company/dronedelivery-express/jobs",
+        "date": "2025-09-25",
+        "text": "We're hiring! Looking for senior engineers, sales, and operations roles. Join us as we scale medical supply delivery drones for remote areas."
+      }
+    ]
+  },
+  {
+    "company_id": "startup-025",
+    "name": "SolarPanel AI",
+    "tagline": "AI-optimized solar panel efficiency and maintenance",
+    "website": "https://solarpanelai.com",
+    "sectors": [
+      "Cleantech",
+      "AI/ML"
+    ],
+    "stage": "pre-seed",
+    "ticket_min": 250000,
+    "ticket_max": 500000,
+    "location": "Netherlands",
+    "scraped_docs": [
+      {
+        "doc_id": "startup-025-news",
+        "type": "press_release",
+        "url": "https://techcrunch.com/solarpanel-ai-funding",
+        "date": "2025-08-05",
+        "text": "Increases solar panel efficiency by 25% through intelligent tracking"
+      },
+      {
+        "doc_id": "startup-025-traction",
+        "type": "company_update",
+        "url": "https://solarpanelai.com/blog/growth-update",
+        "date": "2025-08-20",
+        "text": "500 solar installations optimized, \u00a3150K ARR, utility company pilots"
+      },
+      {
+        "doc_id": "startup-025-hiring",
+        "type": "jobs",
+        "url": "https://linkedin.com/company/solarpanel-ai/jobs",
+        "date": "2025-09-04",
+        "text": "We're hiring! Looking for senior engineers, sales, and operations roles. Join us as we scale ai-optimized solar panel efficiency and maintenance."
+      }
+    ]
+  },
+  {
+    "company_id": "startup-026",
+    "name": "PetTech Solutions",
+    "tagline": "IoT health monitoring devices for pets and livestock",
+    "website": "https://pettechsolutions.com",
+    "sectors": [
+      "IoT",
+      "Animal Health"
+    ],
+    "stage": "seed",
+    "ticket_min": 250000,
+    "ticket_max": 1750000,
+    "location": "Spain",
+    "scraped_docs": [
+      {
+        "doc_id": "startup-026-news",
+        "type": "press_release",
+        "url": "https://techcrunch.com/pettech-solutions-funding",
+        "date": "2025-09-23",
+        "text": "Early disease detection saves 90% of treated animals, veterinary partnerships"
+      },
+      {
+        "doc_id": "startup-026-traction",
+        "type": "company_update",
+        "url": "https://pettechsolutions.com/blog/growth-update",
+        "date": "2025-10-08",
+        "text": "10,000 devices sold, \u00a3300K revenue, expanding to livestock monitoring"
+      },
+      {
+        "doc_id": "startup-026-hiring",
+        "type": "jobs",
+        "url": "https://linkedin.com/company/pettech-solutions/jobs",
+        "date": "2025-10-23",
+        "text": "We're hiring! Looking for senior engineers, sales, and operations roles. Join us as we scale iot health monitoring devices for pets and livestock."
+      }
+    ]
+  },
+  {
+    "company_id": "startup-027",
+    "name": "QuantumSensors",
+    "tagline": "Ultra-sensitive quantum sensors for medical imaging",
+    "website": "https://quantumsensors.com",
+    "sectors": [
+      "Quantum",
+      "MedTech"
+    ],
+    "stage": "series-a",
+    "ticket_min": 500000,
+    "ticket_max": 5000000,
+    "location": "France",
+    "scraped_docs": [
+      {
+        "doc_id": "startup-027-news",
+        "type": "press_release",
+        "url": "https://techcrunch.com/quantumsensors-funding",
+        "date": "2025-08-30",
+        "text": "Sensors detect cancers 5 years earlier than current technology"
+      },
+      {
+        "doc_id": "startup-027-traction",
+        "type": "company_update",
+        "url": "https://quantumsensors.com/blog/growth-update",
+        "date": "2025-09-14",
+        "text": "\u00a31M ARR, hospital partnerships, CE marking approved for Europe"
+      },
+      {
+        "doc_id": "startup-027-hiring",
+        "type": "jobs",
+        "url": "https://linkedin.com/company/quantumsensors/jobs",
+        "date": "2025-09-29",
+        "text": "We're hiring! Looking for senior engineers, sales, and operations roles. Join us as we scale ultra-sensitive quantum sensors for medical imaging."
+      }
+    ]
+  },
+  {
+    "company_id": "startup-028",
+    "name": "SmartHome Energy",
+    "tagline": "AI-powered home energy optimization and storage",
+    "website": "https://smarthomeenergy.com",
+    "sectors": [
+      "Cleantech",
+      "Smart Home"
+    ],
+    "stage": "seed",
+    "ticket_min": 100000,
+    "ticket_max": 200000,
+    "location": "France",
+    "scraped_docs": [
+      {
+        "doc_id": "startup-028-news",
+        "type": "press_release",
+        "url": "https://techcrunch.com/smarthome-energy-funding",
+        "date": "2025-08-08",
+        "text": "Reduces household energy costs by 40% through intelligent management"
+      },
+      {
+        "doc_id": "startup-028-traction",
+        "type": "company_update",
+        "url": "https://smarthomeenergy.com/blog/growth-update",
+        "date": "2025-08-23",
+        "text": "2,000 homes connected, \u00a3250K ARR, utility company partnerships"
+      },
+      {
+        "doc_id": "startup-028-hiring",
+        "type": "jobs",
+        "url": "https://linkedin.com/company/smarthome-energy/jobs",
+        "date": "2025-09-07",
+        "text": "We're hiring! Looking for senior engineers, sales, and operations roles. Join us as we scale ai-powered home energy optimization and storage."
+      }
+    ]
+  },
+  {
+    "company_id": "startup-029",
+    "name": "BioPlastic Innovations",
+    "tagline": "Biodegradable plastics from marine algae",
+    "website": "https://bioplasticinnovations.com",
+    "sectors": [
+      "Cleantech",
+      "Materials"
+    ],
+    "stage": "pre-seed",
+    "ticket_min": 50000,
+    "ticket_max": 150000,
+    "location": "Italy",
+    "scraped_docs": [
+      {
+        "doc_id": "startup-029-news",
+        "type": "press_release",
+        "url": "https://techcrunch.com/bioplastic-innovations-funding",
+        "date": "2025-08-21",
+        "text": "Plastics decompose in 90 days vs 400 years for traditional plastic"
+      },
+      {
+        "doc_id": "startup-029-traction",
+        "type": "company_update",
+        "url": "https://bioplasticinnovations.com/blog/growth-update",
+        "date": "2025-09-05",
+        "text": "Pilot production facility operational, 5 packaging company partnerships, patents filed"
+      },
+      {
+        "doc_id": "startup-029-hiring",
+        "type": "jobs",
+        "url": "https://linkedin.com/company/bioplastic-innovations/jobs",
+        "date": "2025-09-20",
+        "text": "We're hiring! Looking for senior engineers, sales, and operations roles. Join us as we scale biodegradable plastics from marine algae."
+      }
+    ]
+  },
+  {
+    "company_id": "startup-030",
+    "name": "CryptoPayments Pro",
+    "tagline": "Seamless cryptocurrency payments for e-commerce",
+    "website": "https://cryptopaymentspro.com",
+    "sectors": [
+      "Fintech",
+      "Blockchain"
+    ],
+    "stage": "series-a",
+    "ticket_min": 50000,
+    "ticket_max": 500000,
+    "location": "Italy",
+    "scraped_docs": [
+      {
+        "doc_id": "startup-030-news",
+        "type": "press_release",
+        "url": "https://techcrunch.com/cryptopayments-pro-funding",
+        "date": "2025-09-14",
+        "text": "Processes \u00a310M+ monthly in crypto transactions, 99.9% uptime"
+      },
+      {
+        "doc_id": "startup-030-traction",
+        "type": "company_update",
+        "url": "https://cryptopaymentspro.com/blog/growth-update",
+        "date": "2025-09-29",
+        "text": "\u00a3600K ARR, 500+ merchant integrations, expanding to international markets"
+      },
+      {
+        "doc_id": "startup-030-hiring",
+        "type": "jobs",
+        "url": "https://linkedin.com/company/cryptopayments-pro/jobs",
+        "date": "2025-10-14",
+        "text": "We're hiring! Looking for senior engineers, sales, and operations roles. Join us as we scale seamless cryptocurrency payments for e-commerce."
+      }
+    ]
+  }
+]

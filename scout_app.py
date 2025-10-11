@@ -11,7 +11,7 @@ Single-file MVP combining:
 
 Run:
   pip install streamlit pandas scikit-learn numpy openai
-  streamlit run streamlit_genai_mvp.py
+  streamlit run scout_app.py
 
 Notes:
 - This is an MVP skeleton. Replace the `mock_scout()` with real scrapers
@@ -32,12 +32,20 @@ from sklearn.metrics.pairwise import cosine_similarity
 import textwrap
 from dateutil import tz
 from datetime import timezone
-
+from local_data_source import load_local_startup_data
+from scout_func import scout_with_rss_connectors, compute_score, apply_custom_css
+from rich import print as rprint
+from rich.pretty import pprint as pretty
+from crowdfund import scout_crowdfund
+import logging
+from dotenv import load_dotenv
+# Load environment variables from .env file
+load_dotenv()
 # Optional OpenAI usage
-USE_OPENAI = bool(os.getenv('OPENAI_API_KEY'))
+USE_OPENAI = bool(os.getenv('openai_api_key'))
 if USE_OPENAI:
     import openai
-    openai.api_key = os.getenv('OPENAI_API_KEY')
+    openai.api_key = os.getenv('openai_api_key')
 
 # -----------------------------
 # Utilities
@@ -56,20 +64,12 @@ def keywords_count(text: str, keywords: List[str]) -> int:
     return sum(1 for k in keywords if k in t)
 
 
-# -----------------------------
-# Footer: export ratings & debug
-# -----------------------------
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger(__name__)
 
-st.sidebar.markdown('---')
-if st.sidebar.button('Export ratings (if any)'):
-    ratings = st.session_state.get('ratings', [])
-    if ratings:
-        rdf = pd.DataFrame(ratings)
-        st.sidebar.download_button('Download ratings CSV', data=rdf.to_csv(index=False), file_name='ratings.csv')
-    else:
-        st.sidebar.info('No ratings captured yet.')
-
-st.sidebar.markdown('')
 
 # -----------------------------
 # Helper compare function (outside to avoid forward ref)
@@ -111,7 +111,6 @@ def compare_companies(a: Dict[str, Any], b: Dict[str, Any]) -> str:
     lines.append('\nLatest scraped update:')
     lines.append(f"- {a['name']}: {ld_a.date() if ld_a else 'n/a'}")
     lines.append(f"- {b['name']}: {ld_b.date() if ld_b else 'n/a'}")
-
     return '\n'.join(lines)
 
 # -----------------------------
@@ -190,134 +189,6 @@ Part time roles available."
     ]
 
 
-# -----------------------------
-# Scoring engine
-# -----------------------------
-
-def compute_score(company: Dict[str, Any], profile: Dict[str, Any],
-                  prev_invest_text: str) -> Dict[str, Any]:
-    """Compute an explainable score and return breakdown and total (0-100).
-    Components:
-      - sector_match (0-40)
-      - stage_match (0-20)
-      - traction_score (0-20)
-      - history_similarity (0-10)
-      - freshness (0-10)
-    """
-    # Hard filters
-    hard_excluded = False
-    reasons = []
-
-    # Ticket filter
-    if profile.get('min_ticket') is not None and company.get('ticket_max') is not None:
-        if company['ticket_max'] < profile['min_ticket'] or company['ticket_min'] > profile['max_ticket']:
-            hard_excluded = True
-            reasons.append('Ticket outside preferred range')
-
-    # Geography filter (simple contains)
-    if profile.get('geography'):
-        if profile['geography'].lower() not in company.get('location','').lower():
-            # allow if profile geography is empty
-            hard_excluded = True
-            reasons.append('Location mismatch')
-
-    # Sector match
-    sectors_pref = [s.lower() for s in profile.get('sectors', [])]
-    company_sectors = [s.lower() for s in company.get('sectors', [])]
-    sector_score = 0.0
-    if not sectors_pref:
-        sector_score = 1.0
-    else:
-        # exact match increases score
-        inter = set(sectors_pref).intersection(set(company_sectors))
-        if inter:
-            sector_score = 1.0
-        else:
-            # partial fuzzy: check substrings
-            matches = 0
-            for ps in sectors_pref:
-                for cs in company_sectors:
-                    if ps in cs or cs in ps:
-                        matches += 1
-            sector_score = min(1.0, matches / max(1, len(sectors_pref)))
-
-    # Stage match
-    stage_pref = [s.lower() for s in profile.get('stages', [])]
-    stage_score = 0.0
-    if not stage_pref:
-        stage_score = 1.0
-    else:
-        if company.get('stage','').lower() in stage_pref:
-            stage_score = 1.0
-        else:
-            stage_score = 0.0
-
-    # Traction signals (simple keyword heuristics)
-    traction_keywords = ['hiring', 'we are hiring', 'raised', '$', 'seed', 'series', 'pilot', 'mvp']
-    traction_count = 0
-    for doc in company.get('scraped_docs', []):
-        traction_count += keywords_count(doc.get('text','').lower(), ['hiring','hired'])
-        traction_count += keywords_count(doc.get('text','').lower(), ['raise','raised','$','seed','series','fund'])
-        traction_count += keywords_count(doc.get('text','').lower(), ['pilot','launch','launched','mvp'])
-    # normalize to 0..1 assuming up to 5 signals
-    traction_score = min(1.0, traction_count / 5.0)
-
-    # History similarity: cosine similarity between company combined text and prev investments text
-    company_text = company.get('tagline','') + '\n' + '\n'.join([d['text'] for d in company.get('scraped_docs', [])])
-    history_sim = 0.0
-    if prev_invest_text.strip():
-        history_sim = compute_text_similarity(company_text, prev_invest_text)
-        # cap
-        history_sim = float(history_sim)
-        history_sim = min(1.0, history_sim)
-
-    # Freshness: based on most recent doc date
-    freshness_score = 0.0
-    dates = []
-    for d in company.get('scraped_docs', []):
-        try:
-            dates.append(datetime.fromisoformat(d['date']))
-        except Exception:
-            # try parsing YYYY-MM-DD
-            try:
-                dates.append(datetime.strptime(d['date'], '%Y-%m-%d'))
-            except Exception:
-                pass
-    if dates:
-        latest = max(dates)
-        latest = latest.replace(tzinfo=tz.tzutc())
-        now = datetime.now(tz.tzutc())
-        days = (now - latest).days
-        if days <= 30:
-            freshness_score = 1.0
-        elif days <= 90:
-            freshness_score = 0.6
-        else:
-            freshness_score = 0.2
-
-    # Compose weighted score
-    weights = {
-        'sector': 40,
-        'stage': 20,
-        'traction': 20,
-        'history': 10,
-        'freshness': 10
-    }
-    comp = {
-        'sector_match': round(sector_score * weights['sector'], 2),
-        'stage_match': round(stage_score * weights['stage'], 2),
-        'traction_score': round(traction_score * weights['traction'], 2),
-        'history_similarity': round(history_sim * weights['history'], 2),
-        'freshness': round(freshness_score * weights['freshness'], 2)
-    }
-    total = sum(comp.values())
-
-    return {
-        'total': int(round(total)),
-        'components': comp,
-        'hard_excluded': hard_excluded,
-        'reasons': reasons
-    }
 
 
 # -----------------------------
@@ -400,8 +271,8 @@ def compose_answer_from_evidence(user_query: str, evidence: List[Dict[str, Any]]
 def openai_chat_answer(user_query: str, evidence: List[Dict[str, Any]]) -> str:
     system_p = (
         "You are an assistant that answers investor queries about a company."
-        " Use only the provided evidence snippets and always cite URL + date."
-        " If you have no evidence, say you don't know. Be concise (max 250 words)."
+        " Use first the provided evidence snippets and always cite URL + date."
+        " If you have no evidence, respond with your general knowledge. Be concise (max 250 words)."
     )
     evidence_text = ''
     for i, e in enumerate(evidence, start=1):
@@ -409,10 +280,13 @@ def openai_chat_answer(user_query: str, evidence: List[Dict[str, Any]]) -> str:
 
     prompt = (
         f"User query: {user_query}\n\nEvidence:\n{evidence_text}\n\n"
-        "Answer using only the evidence above and list the top supporting snippet numbers."
     )
     try:
-        resp = openai.ChatCompletion.create(
+        # Updated OpenAI API syntax for v1.0+
+        from openai import OpenAI
+        client = OpenAI(api_key=os.getenv('openai_api_key'))
+        
+        response = client.chat.completions.create(
             model='gpt-4o-mini',
             messages=[
                 {"role": "system", "content": system_p},
@@ -421,29 +295,125 @@ def openai_chat_answer(user_query: str, evidence: List[Dict[str, Any]]) -> str:
             max_tokens=300,
             temperature=0.0
         )
-        return resp['choices'][0]['message']['content'].strip()
+        return response.choices[0].message.content.strip()
     except Exception as e:
         return f"OpenAI call failed: {e}.\nFalling back to deterministic summarizer.\n\n" + compose_answer_from_evidence(user_query, evidence)
+# Replace the SEEDRS_CONFIG section (around line 297) with:
 
+REPUBLIC_EUROPE_CONFIG = {
+    "name": "Republic Europe",
+    "listing_url": "https://republic.com/companies",
+    "selectors": {
+        "entry": ".startup-card, .investment-card, [data-testid='startup-card']",
+        "title": ".startup-name, .company-name, h3, .card-title",
+        "link": "a, .startup-link, .card-link",
+        "summary": ".startup-description, .pitch-summary, .description, .card-description",
+        "date": ".end-date, .deadline, .campaign-end, .closing-date",
+        "amount": ".funding-goal, .target-amount, .goal, .funding-target"
+    }
+}
+
+# Update your Run Scout section to use the new config:
+
+
+# Fallback mock data for testing when scraping fails
+def get_mock_crowdfund_data():
+    return [
+        {
+            "company_id": "seedrs-001",
+            "name": "GreenTech Solutions",
+            "tagline": "Sustainable energy storage for commercial buildings",
+            "website": "https://greentech.example.com",
+            "sectors": ["cleantech", "energy", "enterprise"],
+            "stage": "seed",
+            "ticket_min": 100000,
+            "ticket_max": 2000000,
+            "location": "UK",
+            "scraped_docs": [
+                {
+                    "doc_id": "green-d1",
+                    "type": "campaign",
+                    "url": "https://seedrs.com/greentech",
+                    "date": "2025-09-15",
+                    "text": "GreenTech Solutions is raising £1.5M to scale our battery storage technology. We have 5 pilot customers and contracts worth £500K in pipeline."
+                },
+                {
+                    "doc_id": "green-d2", 
+                    "type": "update",
+                    "url": "https://seedrs.com/greentech/updates",
+                    "date": "2025-10-01",
+                    "text": "Exciting news! We've signed our first enterprise customer - a major retail chain. Revenue growing 40% month-over-month."
+                }
+            ]
+        },
+        {
+            "company_id": "seedrs-002",
+            "name": "HealthAI Diagnostics",
+            "tagline": "AI-powered medical imaging for early cancer detection",
+            "website": "https://healthai.example.com", 
+            "sectors": ["healthcare", "ai", "medtech"],
+            "stage": "series-a",
+            "ticket_min": 250000,
+            "ticket_max": 5000000,
+            "location": "UK",
+            "scraped_docs": [
+                {
+                    "doc_id": "health-d1",
+                    "type": "campaign",
+                    "url": "https://seedrs.com/healthai",
+                    "date": "2025-08-20",
+                    "text": "HealthAI has developed breakthrough AI algorithms with 95% accuracy in early cancer detection. Seeking £3M Series A for regulatory approval and scale."
+                }
+            ]
+        }
+    ]
 
 # -----------------------------
 # Streamlit UI
 # -----------------------------
 
-st.set_page_config(page_title='GenAI Investor Scout MVP', layout='wide')
+st.set_page_config(page_title='GenAI Investor Scout', layout='wide')
 
-st.title('Aim4Next - GenAI Investor Scout')
+apply_custom_css()  # Apply the custom CSS styling
 
-# Sidebar: profile & CSV upload
+# Enhanced header with modern styling - removed emoji and adjusted spacing
+st.markdown("""
+<div class="app-header" style="margin-top: 0;">
+    <div class="app-title">Aim4Next - GenAI Investor Scout</div>
+    <div class="app-subtitle">AI-powered investment opportunity discovery and analysis</div>
+</div>
+""", unsafe_allow_html=True)
+
+sectors_list = ['Healthcare','Financial','logistics','Agritech and Farming','IT','Cleantech','Webservices',\
+    'Industrial','Construction&Property','Retail','ConsumerProducts','Consumer Services','Education','Investment',\
+        'Media & Entertainment','Sport','Web Services']
+
+####
+# START Sidebar: profile & CSV upload
+####
+# LOGO:
+try:
+    st.sidebar.image('https://firebasestorage.googleapis.com/v0/b/hba-project-a3852-match-reports/o/public%2Faim4next.png?alt=media&token=308d547f-6b29-4eb3-98c0-595d8dbad816',
+                      width=400)
+except:
+    st.sidebar.markdown('**[Your Logo Here]**')
+
 st.sidebar.header('Investor Profile')
 min_ticket = st.sidebar.number_input('Min ticket (£)', value=50000, step=5000)
 max_ticket = st.sidebar.number_input('Max ticket (£)', value=500000, step=5000)
-sectors = st.sidebar.multiselect('Sectors (multi-select)', options=['robotics','healthcare','saas','fintech','logistics','agritech','IT','Cleantech','Webservices',\
-    'Industrial','Construction&Property','Retail','ConsumerProducts'], default=['robotics','saas'])
+sectors = st.sidebar.multiselect('Sectors (multi-select)', options=sectors_list, default=[])
 stages = st.sidebar.multiselect('Stages', options=['pre-seed','seed','series-a','growth'], default=['seed'])
 geography = st.sidebar.text_input('Geography (e.g. UK, Italy)')
-risk = st.sidebar.selectbox('Risk appetite', ['low','medium','high'])
-
+fit = st.sidebar.selectbox('Product Market Fit', options=["Problem → Solution Fit", "MVP / Validation", 
+                                            "Finding Product–Market Fit", "Growth / Scale", "Maturity / Optimization or New Market"])
+profile = {
+        'min_ticket': min_ticket,
+        'max_ticket': max_ticket,
+        'sectors': sectors,
+        'stages': stages,
+        'geography': geography,
+        'fit': fit
+}
 st.sidebar.markdown('Upload previous investments CSV (columns: name, sector, stage, ticket, notes)')
 uploaded = st.sidebar.file_uploader('Previous investments CSV', type=['csv'])
 if uploaded is not None:
@@ -456,194 +426,323 @@ else:
 if 'prev_text' not in st.session_state:
     st.session_state['prev_text'] = ''
 if uploaded is not None:
-    # build a single text blob describing previous investments
     parts = []
     for _, r in prev_df.iterrows():
         parts.append(f"{r.get('name','')}. Sector: {r.get('sector','')}. Stage: {r.get('stage','')}. Notes: {r.get('notes','')}")
     st.session_state['prev_text'] = '\n'.join(parts)
 
-# Buttons
-col1, col2 = st.columns([1,3])
-with col1:
-    if st.button('Run Scout'):
-        st.session_state['scouted'] = mock_scout()
-        st.success('Scouting done (data loaded).')
+st.sidebar.markdown('---')
+if st.sidebar.button('Export ratings (if any)'):
+    ratings = st.session_state.get('ratings', [])
+    if ratings:
+        rdf = pd.DataFrame(ratings)
+        st.sidebar.download_button('Download ratings CSV', data=rdf.to_csv(index=False), file_name='ratings.csv')
+    else:
+        st.sidebar.info('No ratings captured yet.')
 
-    if st.button('Clear Scouted'):
-        st.session_state.pop('scouted', None)
-        st.success('Cleared scouted results.')
+#### END Sidebar
 
-with col2:
-    st.markdown('Use the `Run Scout` button to load scouted companies.')
+# Create tabbed interface
+tab1, tab2, tab3, tab4 = st.tabs(["🔍 Scout & Analyze", "💼 Portfolio", "📊 Analytics", "⚙️ Settings"])
 
-# Load scouted results
-scouted = st.session_state.get('scouted', [])
+###
+# Tab1 - Scout & Analyze    
+### 
+with tab1:
+    st.header("Investment Opportunity Discovery")
+    
+    col1, col2 = st.columns([1,3])
+    with col1:
+    #####
+    # SCOUT LOCAL DATABASE
+    #####
+        if st.button('Run Scout'):
+            # Fix undefined variables
+            prev_investments = st.session_state.get('prev_text', '')
+            logger.info("=" * 50)
+            logger.info("STARTING SCOUT RUN - LOCAL DATA MODE")
+            logger.info("=" * 50)
+            
+            # Use local data instead of scraping
+            with st.spinner('Loading local startup database...'):
+                try:
+                    logger.info("Loading from local startup database...")
+                    scouted_companies = load_local_startup_data()
+                    
+                    if scouted_companies and len(scouted_companies) > 0:
+                        st.session_state['scouted'] = scouted_companies
+                        logger.info("SUCCESS: Loaded %d companies", len(scouted_companies))
+                        st.success(f'✅ Loaded {len(scouted_companies)} companies from local database')
+                        
+                        # Log each company
+                        for i, company in enumerate(scouted_companies, 1):
+                            logger.info("Company %d: %s - %s", i, company.get('name'), company.get('tagline'))
+                    else:
+                        st.error('No companies found in local database')
+                        
+                except Exception as e:
+                    logger.error("ERROR loading local data: %s", str(e), exc_info=True)
+                    st.error(f'❌ Error loading local data: {str(e)}')
+                
+            #####MOCK SCOUT: 
+            #st.session_state['scouted'] = mock_scout()
+            
+    ### END SCOUT LOCAL DATABASE
+    ### SCOUT CROWDFUND
+        #     listing_url = REPUBLIC_EUROPE_CONFIG["listing_url"]
+        #     selectors = REPUBLIC_EUROPE_CONFIG["selectors"]
+        #     platform_name = REPUBLIC_EUROPE_CONFIG["name"]
+        #     st.session_state['scouted'] = scout_crowdfund(profile, prev_investments, listing_url, selectors)
+        #     st.success('Scouting done (data loaded).')
+        #     ####
+        # if st.button('Clear Scouted'):
+        #     st.session_state.pop('scouted', None)
+        #     st.success('Cleared scouted results.')
+    ### END SCOUT CROWDFUND
+    with col2:
+        st.markdown('Use the `Run Scout` button to load scouted companies.')
+    # Load scouted results
+    scouted = st.session_state.get('scouted', [])
 
-if not scouted:
-    st.info('No scouted results yet — press "Run Scout" to load data')
-else:
-    # Score each company according to profile and previous investments
-    profile = {
-        'min_ticket': min_ticket,
-        'max_ticket': max_ticket,
-        'sectors': sectors,
-        'stages': stages,
-        'geography': geography,
-        'risk': risk
-    }
-    prev_text = st.session_state.get('prev_text','')
-    scored_list = []
-    for c in scouted:
-        s = compute_score(c, profile, prev_text)
-        row = {
-            'company_id': c['company_id'],
-            'name': c['name'],
-            'tagline': c['tagline'],
-            'website': c['website'],
-            'total_score': s['total'],
-            'hard_excluded': s['hard_excluded'],
-            'components': s['components']
-        }
-        scored_list.append((row, c))
-
-    # Sort by score desc
-    scored_list = sorted(scored_list, key=lambda x: x[0]['total_score'], reverse=True)
-    print('scored_list ', scored_list)
-    # Display summary and top results
-    top_k = st.number_input('Show top K results', min_value=1, max_value=50, value=10)
-    display = [r for r,c in scored_list][:top_k]
-
-    # A place to keep saved picks
-    if 'saved_picks' not in st.session_state:
-        st.session_state['saved_picks'] = []
-
-    # Layout: left column list of companies, right column detail/chat
-    left_col, right_col = st.columns([1,2])
-
-    with left_col:
-        st.subheader('Ranked Candidates')
-        for row,c in scored_list:
-            with st.expander(f"{row['name']} — score: {row['total_score']}"):
-                st.write(row['tagline'])
-                st.markdown(f"**Website:** {row['website']}")
-                # show mini breakdown
-                comps = row['components']
-                st.write(pd.DataFrame([comps]).T.rename(columns={0:'points'}))
-                cols = st.columns([1,1,1])
-                if cols[0].button('Explain score', key=f"explain-{row['company_id']}"):
-                    st.session_state['last_explain'] = {'company': c, 'score': row}
-                if cols[1].button('Chat', key=f"chat-{row['company_id']}"):
-                    st.session_state['chat_company'] = c
-                    st.session_state['chat_history'] = []
-                if cols[2].button('Save', key=f"save-{row['company_id']}"):
-                    st.session_state['saved_picks'].append({'company_id': row['company_id'], 'name': row['name'], 'score': row['total_score'], 'website': row['website']})
-                    st.success(f"Saved {row['name']}")
-
-        st.markdown('### Saved picks')
-        if st.session_state['saved_picks']:
-            sdf = pd.DataFrame(st.session_state['saved_picks'])
-            st.dataframe(sdf)
-            csv = sdf.to_csv(index=False)
-            st.download_button('Export saved picks (CSV)', data=csv, file_name='saved_picks.csv')
-        else:
-            st.write('No saved picks yet.')
-
-    with right_col:
-        st.subheader('Inspector & Chat')
-        # Explain score panel
-        if 'last_explain' in st.session_state and st.session_state['last_explain']:
-            ex = st.session_state['last_explain']
-            # make score access robust: sometimes we store the raw compute_score dict,
-            # sometimes we stored the displayed "row" dict. Support both keys.
-            score_data = ex.get('score', {})
-            # Resolve company name for header
-            header_name = score_data.get('name') or ex.get('company', {}).get('name', 'Company')
-            # Resolve total score from either 'total' (compute_score) or 'total_score' (row)
-            total_val = score_data.get('total') if isinstance(score_data, dict) else None
-            if total_val is None:
-                total_val = score_data.get('total_score') if isinstance(score_data, dict) else None
-            if total_val is None:
-                total_val = 'n/a'
-            st.markdown(f"### Explain score — {header_name}")
-            st.write('Total score: ', total_val)
-            if 'components' in score_data and isinstance(score_data['components'], dict):
-                st.write('Breakdown:')
-                st.write(pd.DataFrame([score_data['components']]).T.rename(columns={0:'points'}))
-            else:
-                st.write('No breakdown available.')
-            st.markdown('**Evidence snippets:**')
-            for d in ex['company']['scraped_docs']:
-                st.write(f"- ({d['type']}) {textwrap.shorten(d['text'], width=200)} — [{d['url']}]({d['url']})")
-            if st.button('Close explanation'):
-                st.session_state['last_explain'] = None
-
-        # Chat panel
-        chat_company = st.session_state.get('chat_company')
-        if chat_company:
-            st.markdown(f"### Chat about {chat_company['name']}")
-            # Show quick actions: explain score, compare
-            cols = st.columns([1,1,1])
-            if cols[0].button('Explain score (context)', key='explain_ctx'):
-                # find the row dict for this company (if available)
-                match = next((r for r,c in scored_list if c['company_id']==chat_company['company_id']), None)                #st.session_state['last_explain'] = {'company': chat_company, 'score': next((r for r,c in scored_list if c['company_id']==chat_company['company_id'])[0], {})}
-                st.session_state['last_explain'] = {
-                    'company': chat_company, 
-                    'score': next((r for r, c in scored_list if c['company_id'] == chat_company['company_id']), ({}, None))[0]
+    if not scouted:
+        st.info('No scouted results yet — press "Run Scout" to load data')
+    else:
+        prev_text = st.session_state.get('prev_text','')
+        scored_list = []
+        
+        for i, c in enumerate(scouted):
+            try:
+                s = compute_score(c, profile, prev_text)
+                
+                row = {
+                    'company_id': c['company_id'],
+                    'name': c['name'],
+                    'tagline': c['tagline'],
+                    'website': c['website'],
+                    'total_score': s['total'],
+                    'hard_excluded': s['hard_excluded'],
+                    'components': s['components']
                 }
-            if cols[1].button('Compare with...', key='compare_btn'):
-                # simple selection
-                other_options = {c['company_id']: c['name'] for _,c in scored_list if c['company_id'] != chat_company['company_id']}
-                choice = st.selectbox('Select company to compare', options=list(other_options.keys()), format_func=lambda k: other_options[k])
-                if st.button('Run compare'):
-                    other = next((c for _,c in scored_list if c['company_id']==choice), None)
-                    if other:
-                        # produce compare summary
-                        compare_text = compare_companies(chat_company, other)
-                        st.text_area('Comparison', value=compare_text, height=200)
-            if cols[2].button('Close chat', key='close_chat'):
-                st.session_state.pop('chat_company', None)
-                st.session_state.pop('chat_history', None)
+                scored_list.append((row, c))
+                
+            except Exception as e:
+                st.error(f"Error scoring company {c.get('name', 'Unknown')}: {e}")
+                # Create a fallback row
+                row = {
+                    'company_id': c.get('company_id', f'error-{i}'),
+                    'name': c.get('name', 'Error'),
+                    'tagline': c.get('tagline', 'Error processing'),
+                    'website': c.get('website', ''),
+                    'total_score': 0.0,
+                    'hard_excluded': True,
+                    'components': {}
+                }
+                scored_list.append((row, c))
 
-            # Conversation area
-            history = st.session_state.get('chat_history', [])
-            for turn in history:
-                role = turn['role']
-                content = turn['content']
-                if role == 'user':
-                    st.markdown(f"**You:** {content}")
+        # Sort by score desc
+        scored_list = sorted(scored_list, key=lambda x: x[0]['total_score'], reverse=True)
+        
+        # Display summary and top results
+        top_k = st.number_input('Show top K results', min_value=1, max_value=50, value=10)
+
+        # A place to keep saved picks
+        if 'saved_picks' not in st.session_state:
+            st.session_state['saved_picks'] = []
+
+        # Layout: left column list of companies, right column detail/chat
+        left_col, right_col = st.columns([1,2])
+
+        with left_col:
+            st.subheader('Ranked Candidates')
+            
+            for row, c in scored_list[:top_k]:
+                # Try different expander title formats to avoid the encoding issue
+                try:
+                    # Simple string concatenation instead of f-string
+                    company_name = str(row['name'])
+                    score_val = float(row['total_score'])
+                    title = company_name + " - Score: " + str(round(score_val, 1))
+                except Exception as e:
+                    title = "Error in display"
+                    st.error(f"Title formatting error: {e}")
+                
+                with st.expander(title):
+                    st.write(row['tagline'])
+                    st.markdown(f"**Website:** [{row['website']}]({row['website']})")
+                    
+                    # Show components breakdown
+                    comps = row['components']
+                    try:
+                        if comps and isinstance(comps, dict):
+                            # Convert all values to float to ensure consistent data types
+                            clean_comps = {k: float(v) for k, v in comps.items()}
+                            
+                            # Create DataFrame with explicit column creation
+                            comp_data = []
+                            for component, score in clean_comps.items():
+                                comp_data.append({
+                                    'Component': component.replace('_', ' ').title(),
+                                    'Points': score
+                                })
+                            
+                            comp_df = pd.DataFrame(comp_data)
+                            st.dataframe(comp_df, width='stretch')
+                        else:
+                            st.write("No components data available")
+                            
+                    except Exception as e:
+                        st.write(f"Score breakdown unavailable - Error: {str(e)}")
+                        # Fallback: show raw data
+                        if comps:
+                            st.write("**Raw Score Components:**")
+                            for comp_name, comp_score in comps.items():
+                                st.text(f"• {comp_name.replace('_', ' ').title()}: {comp_score}")
+                    
+                    # Action buttons
+                    cols = st.columns([1.5,1,1])
+                    if cols[0].button('Explain score', key=f"explain-{row['company_id']}"):
+                        st.session_state['last_explain'] = {'company': c, 'score': row}
+                    if cols[1].button('Chat', key=f"chat-{row['company_id']}"):
+                        st.session_state['chat_company'] = c
+                        st.session_state['chat_history'] = []
+                    if cols[2].button('Save', key=f"save-{row['company_id']}"):
+                        saved_pick = {
+                            'company_id': row['company_id'], 
+                            'name': row['name'], 
+                            'score': row['total_score'], 
+                            'website': row['website']
+                        }
+                        st.session_state['saved_picks'].append(saved_pick)
+                        st.success(f"Saved {row['name']}")
+
+            st.markdown('### Saved picks')
+            if st.session_state['saved_picks']:
+                sdf = pd.DataFrame(st.session_state['saved_picks'])
+                st.dataframe(sdf)
+                csv = sdf.to_csv(index=False)
+                st.download_button('Export saved picks (CSV)', data=csv, file_name='saved_picks.csv')
+            else:
+                st.write('No saved picks yet.')
+
+        with right_col:
+            st.subheader('Inspector & Chat')
+            # Explain score panel
+            if 'last_explain' in st.session_state and st.session_state['last_explain']:
+                ex = st.session_state['last_explain']
+                # make score access robust: sometimes we store the raw compute_score dict,
+                # sometimes we stored the displayed "row" dict. Support both keys.
+                score_data = ex.get('score', {})
+                # Resolve company name for header
+                header_name = score_data.get('name') or ex.get('company', {}).get('name', 'Company')
+                # Resolve total score from either 'total' (compute_score) or 'total_score' (row)
+                total_val = score_data.get('total') if isinstance(score_data, dict) else None
+                if total_val is None:
+                    total_val = score_data.get('total_score') if isinstance(score_data, dict) else None
+                if total_val is None:
+                    total_val = 'n/a'
+                st.markdown(f"### Explain score — {header_name}")
+                st.write('Total score: ', total_val)
+                if 'components' in score_data and isinstance(score_data['components'], dict):
+                    st.write('Breakdown:')
+                    st.write(pd.DataFrame([score_data['components']]).T.rename(columns={0:'points'}))
                 else:
-                    st.markdown(f"**Assistant:** {content}")
+                    st.write('No breakdown available.')
+                st.markdown('**Evidence snippets:**')
+                for d in ex['company']['scraped_docs']:
+                    st.write(f"- ({d['type']}) {textwrap.shorten(d['text'], width=200)} — [{d['url']}]({d['url']})")
+                if st.button('Close explanation'):
+                    st.session_state['last_explain'] = None
 
-            user_input = st.text_input('Ask about this company (e.g. Why was it scored 82?)', key='chat_input')
-            if st.button('Send', key='send_chat') and user_input.strip():
-                # Retrieve top-k chunks
-                ev = retrieve_chunks(chat_company, user_input, top_k=3)
-                if USE_OPENAI:
-                    ans = openai_chat_answer(user_input, ev)
-                else:
-                    ans = compose_answer_from_evidence(user_input, ev)
-                history.append({'role': 'user', 'content': user_input})
-                history.append({'role': 'assistant', 'content': ans})
-                st.session_state['chat_history'] = history
-                # show answer
-                st.markdown('**Assistant:**')
-                st.write(ans)
-                # show evidence panel
-                st.markdown('**Evidence used**')
-                for e in ev:
-                    st.write(f"- ({e['type']}) {textwrap.shorten(e['text'],200)} — [{e['url']}]({e['url']})")
-                # rating
-                rating = st.radio('Rate this answer', options=[1,2,3,4,5], horizontal=True, key=f"rating-{len(history)}")
-                if st.button('Submit rating', key=f"submit-rating-{len(history)}"):
-                    if 'ratings' not in st.session_state:
-                        st.session_state['ratings'] = []
-                    st.session_state['ratings'].append({'company_id': chat_company['company_id'], 'query': user_input, 'rating': rating, 'time': now_iso()})
-                    st.success('Rating saved')
+            # Chat panel
+            chat_company = st.session_state.get('chat_company')
+            if chat_company:
+                st.markdown(f"### Chat about {chat_company['name']}")
+                # Show quick actions: explain score, compare
+                cols = st.columns([1,1,1])
+                if cols[0].button('Explain score (context)', key='explain_ctx'):
+                    # find the row dict for this company (if available)
+                    match = next((r for r,c in scored_list if c['company_id']==chat_company['company_id']), None)                #st.session_state['last_explain'] = {'company': chat_company, 'score': next((r for r,c in scored_list if c['company_id']==chat_company['company_id'])[0], {})}
+                    st.session_state['last_explain'] = {
+                        'company': chat_company, 
+                        'score': next((r for r, c in scored_list if c['company_id'] == chat_company['company_id']), ({}, None))[0]
+                    }
+                if cols[1].button('Compare with...', key='compare_btn'):
+                    # simple selection
+                    other_options = {c['company_id']: c['name'] for _,c in scored_list if c['company_id'] != chat_company['company_id']}
+                    choice = st.selectbox('Select company to compare', options=list(other_options.keys()), format_func=lambda k: other_options[k])
+                    if st.button('Run compare'):
+                        other = next((c for _,c in scored_list if c['company_id']==choice), None)
+                        if other:
+                            # produce compare summary
+                            compare_text = compare_companies(chat_company, other)
+                            st.text_area('Comparison', value=compare_text, height=200)
+                if cols[2].button('Close chat', key='close_chat'):
+                    st.session_state.pop('chat_company', None)
+                    st.session_state.pop('chat_history', None)
 
-        else:
-            st.write('Open a company by clicking Chat in the left panel to start a conversation.')
+                # Conversation area
+                history = st.session_state.get('chat_history', [])
+                for turn in history:
+                    role = turn['role']
+                    content = turn['content']
+                    if role == 'user':
+                        st.markdown(f"**You:** {content}")
+                    else:
+                        st.markdown(f"**Assistant:** {content}")
+
+                user_input = st.text_input('Ask about this company (e.g. Why was it scored 82?)', key='chat_input')
+                if st.button('Send', key='send_chat') and user_input.strip():
+                    # Retrieve top-k chunks
+                    ev = retrieve_chunks(chat_company, user_input, top_k=3)
+                    if USE_OPENAI:
+                        ans = openai_chat_answer(user_input, ev)
+                        logger.info("OpenAI generated answer.")
+                    else:
+                        ans = compose_answer_from_evidence(user_input, ev)
+                        logger.info("Deterministic answer composed.")
+                    history.append({'role': 'user', 'content': user_input})
+                    history.append({'role': 'assistant', 'content': ans})
+                    st.session_state['chat_history'] = history
+                    # show answer
+                    st.markdown('**Assistant:**')
+                    st.write(ans)
+                    # show evidence panel
+                    st.markdown('**Evidence used**')
+                    for e in ev:
+                        st.write(f"- ({e['type']}) {textwrap.shorten(e['text'],200)} — [{e['url']}]({e['url']})")
+                    # rating
+                    rating = st.radio('Rate this answer', options=[1,2,3,4,5], horizontal=True, key=f"rating-{len(history)}")
+                    if st.button('Submit rating', key=f"submit-rating-{len(history)}"):
+                        if 'ratings' not in st.session_state:
+                            st.session_state['ratings'] = []
+                        st.session_state['ratings'].append({'company_id': chat_company['company_id'], 'query': user_input, 'rating': rating, 'time': now_iso()})
+                        st.success('Rating saved')
+
+            else:
+                st.write('Open a company by clicking Chat in the left panel to start a conversation.')
 
     # End of scouted display
 
 
-# End of file
+with tab2:
+    st.header("Portfolio Management")
+    st.info("Portfolio tracking features coming soon...")
+
+with tab3:
+    st.header("Investment Analytics")
+    st.info("Analytics dashboard coming soon...")
+
+with tab4:
+    st.header("Application Settings")
+    st.info("Settings panel coming soon...")
+
+# Remove the old st.title line
+# st.title('Aim4Next - GenAI Investor Scout')
+
+# ...existing code (sectors_list, sidebar, etc. remains the same)...
+
+# -----------------------------
+# Crowdfunding Platform Configuration
+# -----------------------------
+
+# Start with one platform - Seedrs (UK-based equity crowdfunding)
